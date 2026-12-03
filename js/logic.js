@@ -6,7 +6,7 @@ const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"
 const FILTERS = [
   { key: "day", label: "Day", all: "Any Day", options: DAYS },
   { key: "gender", label: "Gender", all: "Any", options: ["Co-Ed", "Men's", "Women's"] },
-  { key: "format", label: "Format", all: "Any Format", options: ["7v7", "5v5"] },
+  { key: "format", label: "Players per side", all: "Any", options: ["7v7", "5v5"] },
   { key: "type", label: "Type", all: "Any Type", options: ["Individual", "Team"] },
 ];
 

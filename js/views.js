@@ -440,12 +440,13 @@ function accountView(state, league, kind) {
       ${textField("password", "Password", "password", "new-password", values.password, errors.password, "At least 8 characters.")}
       ${spotField(league, kind, values.spot, errors.spot)}
 
-      <div class="form-check mb-3">
+      <div class="form-check mb-2">
         <input class="form-check-input ${errors.waiver ? "is-invalid" : ""}" type="checkbox" id="field-waiver" name="waiver"
           ${values.waiver ? "checked" : ""} ${errors.waiver ? 'aria-describedby="field-waiver-error"' : ""}>
         <label class="form-check-label" for="field-waiver">I accept the player waiver and league rules.</label>
         ${errors.waiver ? `<div class="invalid-feedback" id="field-waiver-error">${errors.waiver}</div>` : ""}
       </div>
+      ${rulesPanel(league, state.form.rulesOpen)}
 
       <div class="d-grid gap-2 mt-4">
         <button type="submit" class="btn btn-dark btn-lg rounded-pill" id="submit-registration" ${sending ? "disabled" : ""}>
@@ -456,6 +457,31 @@ function accountView(state, league, kind) {
         <a href="${base}/review" class="btn btn-link link-dark">Go Back</a>
       </div>
     </form>`;
+}
+
+// The waiver and rules the checkbox refers to, opened in place so nothing typed is lost.
+// Added after usability testing: participants couldn't find what they were agreeing to.
+function rulesPanel(league, open) {
+  const perSide = parseInt(league.format, 10);
+  return `
+    <details class="rules-panel mb-3" id="waiver-rules" ${open ? "open" : ""}>
+      <summary class="fw-semibold">Read the player waiver and league rules</summary>
+      <h2 class="h6 mt-3 mb-1">Player waiver</h2>
+      <ul>
+        <li>Soccer has a risk of injury. You play at your own risk and confirm you are fit to take part.</li>
+        <li>Soccer 7s and the venue are not responsible for lost or stolen items.</li>
+        <li>You agree to follow the referee's decisions and the venue's rules.</li>
+      </ul>
+      <h2 class="h6 mb-1">League rules: ${esc(league.name)}</h2>
+      <ul>
+        <li>${league.games} games (playoffs included), ${league.minutes} minutes each, at ${esc(league.venue)}.</li>
+        <li>${perSide} players per side on the field, including the goalkeeper.</li>
+        <li>Individual players are placed on a team before the first game.</li>
+        ${league.gender === "Co-Ed" ? "<li>Co-Ed teams must have at least 2 women on the field at all times.</li>" : ""}
+        <li>Shin guards are required. No slide tackles.</li>
+      </ul>
+      <p class="small text-muted mb-0">Sample rules for this course project, not official league rules.</p>
+    </details>`;
 }
 
 function textField(name, label, type, autocomplete, value, error, hint) {

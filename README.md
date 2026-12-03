@@ -2,21 +2,28 @@
 
 COMP 3008 Final Project, Team 01
 
-This is the working version of our Assignment 3 redesign (Design A). You can browse the winter soccer leagues, filter them, and sign up for one as an individual player. All the league info is made up, and registrations are only saved in your browser, so nothing actually gets sent anywhere.
+This is the revised version of our Assignment 4 site, with two improvements based on our usability test (listed below). You can browse the winter soccer leagues, filter them, and sign up for one as an individual player. All the league info is made up, and registrations are only saved in your browser, so nothing actually gets sent anywhere.
+
+The unchanged Assignment 4 version we tested with participants is still online at https://sajid985.github.io/A4-COMP3008/.
 
 ## Running it
 
 Online version: https://sajid985.github.io/Final-COMP3008/
 
-To run it from the zip, unzip `Team01_A4_Source.zip` and double-click `index.html` inside the `Team01_A4_Source` folder. It opens in your browser. There's nothing to install and no login.
+To run it from the zip, unzip `Team01_Project_Source.zip` and double-click `index.html` inside the `Team01_Project_Source` folder. It opens in your browser. There's nothing to install and no login.
 
-If the page shows up with no styling and gets stuck on "Loading leagues...", your browser probably isn't allowed to read the other files in that folder (this happened to us on a Mac). Either use the online link, or open a terminal in the `Team01_A4_Source` folder, run
+If the page shows up with no styling and gets stuck on "Loading leagues...", your browser probably isn't allowed to read the other files in that folder (this happened to us on a Mac). Either use the online link, or open a terminal in the `Team01_Project_Source` folder, run
 
 ```
 python3 -m http.server 8000
 ```
 
 and go to http://localhost:8000.
+
+## What changed after usability testing
+
+1. **The waiver and league rules can now be read.** In the A4 version, step 2 asked people to accept "the player waiver and league rules" without showing either one, and participants went looking for them. Step 2 now has a **Read the player waiver and league rules** section right under the waiver checkbox. It opens in place, so nothing you've typed is lost, and it stays open if the form is redrawn after an error. The league rules use that league's own details (number of games, game length, venue, players per side). Code: `rulesPanel` in `js/views.js`, the open/closed state is remembered in `js/app.js` (`rulesOpen` and the `toggle` listener), and the styles are `.rules-panel` in `css/style.css`.
+2. **The "Format" filter is now called "Players per side".** A participant didn't expect 7v7 to be listed under "Format". Only the label changed; the options and the filtering are the same. Code: the `FILTERS` list in `js/logic.js`.
 
 ## Requirements
 
@@ -31,7 +38,7 @@ The site starts on the Welcome page. The task is to find a Thursday evening Co-E
 3. Click **View Details** on Thursday Rec Co-Ed 7v7 (clicking anywhere on the card works too).
 4. Click **Register as Individual**.
 5. Step 1 is a summary of the league plus a note about our partner Soccer 7s. Click **Continue to Step 2**.
-6. Fill in any name and email (like test@example.com), a made-up password with at least 8 characters, pick male or female, and tick the waiver box. Tip: don't use a common password like `password1`, because Chrome sometimes pops up its own "change your password" warning over the page.
+6. Fill in any name and email (like test@example.com), a made-up password with at least 8 characters, pick male or female, and tick the waiver box. You can open **Read the player waiver and league rules** under the box to see what you're agreeing to. Tip: don't use a common password like `password1`, because Chrome sometimes pops up its own "change your password" warning over the page.
 7. Click **Step 2 - Confirm Registration**. The confirmation page shows the league, start date and location. If you go back to the Leagues page, that league now has one less spot and says "You are registered".
 
 ## Other things to try
@@ -64,4 +71,4 @@ Some things to check that don't really show up in screenshots:
 - `js/views.js` - builds the HTML for each screen (`homeView`, `catalogueView`, `detailsView`, `reviewView`, `accountView`, `confirmationView`)
 - `js/app.js` - keeps the app state, works out which page to show from the URL (`getRoute`), handles clicks and form submits, and redraws the page (`render`)
 
-Registrations are stored in localStorage under `footy7s-final`.
+Registrations are stored in localStorage under `footy7s-final`. The A4 version used `footy7s-a4`. Both versions are on sajid985.github.io, so the different names keep them from sharing registrations.

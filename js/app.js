@@ -21,7 +21,7 @@ let lastScreen = "";
 let firstScreenShown = false;
 
 function newForm(leagueId = null, kind = null) {
-  return { leagueId, kind, values: {}, errors: {}, sending: false, error: null };
+  return { leagueId, kind, values: {}, errors: {}, sending: false, error: null, rulesOpen: false };
 }
 
 function setState(changes) {
@@ -234,6 +234,12 @@ app.addEventListener("input", (e) => {
     state.form.values[field.name] = field.type === "checkbox" ? field.checked : field.value;
   }
 });
+
+// Remember whether the waiver and rules panel is open, so a redraw (e.g. after
+// form errors) doesn't close it. "toggle" doesn't bubble, so listen in the capture phase.
+app.addEventListener("toggle", (e) => {
+  if (e.target.id === "waiver-rules") state.form.rulesOpen = e.target.open;
+}, true);
 
 app.addEventListener("click", (e) => {
   const button = e.target.closest("[data-action]");
