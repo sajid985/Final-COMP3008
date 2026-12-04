@@ -23,7 +23,7 @@ and go to http://localhost:8000.
 ## What changed after usability testing
 
 1. **The waiver and league rules can now be read.** In the A4 version, step 2 asked people to accept "the player waiver and league rules" without showing either one, and participants went looking for them. Step 2 now has a **Read the player waiver and league rules** section right under the waiver checkbox. It opens in place, so nothing you've typed is lost, and it stays open if the form is redrawn after an error. The league rules use that league's own details (number of games, game length, venue, players per side). Code: `rulesPanel` in `js/views.js`, the open/closed state is remembered in `js/app.js` (`rulesOpen` and the `toggle` listener), and the styles are `.rules-panel` in `css/style.css`.
-2. **The "Format" filter is now called "Players per side".** A participant didn't expect 7v7 to be listed under "Format". Only the label changed; the options and the filtering are the same. Code: the `FILTERS` list in `js/logic.js`.
+2. **The "Format" filter is now called "Players per side".** A participant didn't expect 7v7 to be listed under "Format". Only the label changed, along with its default option, which now says "Any" instead of "Any Format". The 7v7 and 5v5 options and the filtering are the same. Code: the `FILTERS` list in `js/logic.js`.
 
 ## Requirements
 
